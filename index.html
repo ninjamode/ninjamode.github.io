@@ -1,126 +1,80 @@
-<!DOCTYPE html>
+<!doctype html>
+<html lang="en">
 <head>
+  <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Constantin Kleinbeck</title>
-  <link
-    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700&display=swap"
-    rel="stylesheet"
-  />
   <style>
     :root {
-      --c1: rgba(227, 84, 84, 1);
-      --c2: rgba(242, 179, 139, 1);
-    }
-    *,
-    *::before,
-    *::after {
-      box-sizing: border-box;
-    }
-    html,
-    body {
-      background: #FCFCFC;
-      padding: 0;
-      margin: 0;
-    }
-    html {
-      height: 100%;
-    }
-    body {
-      min-height: 100%;
-      display: flex;
-      justify-content: center;
-    }
-    main {
-      position: relative;
-      color: #0a0a0a;
-      font-family: Inter, sans-serif;
-      font-weight: 400;
-      font-size: 30px;
-      font-size: clamp(18px, 3vmin, 34px);
-      max-width: 800px;
-      margin: 9vh 8vw 10px 8vw;
-
-    }
-    h1 {
-      margin: 0;
-      font-size: 1.6em;
-      font-weight: 700;
+      --c1: #14756a;
+      --c2: #3fa597;
+      background: #fcfcfc;
       color: #1b1b1b;
-    }
-    p {
-      line-height: 1.55em;
       font-family: system-ui, sans-serif;
     }
+    body {
+      margin: 0;
+      min-height: 100svh;
+      display: grid;
+      place-items: center;
+    }
+    main {
+      width: min(84vw, 36em, 800px);
+      margin: 7vh auto;
+      font-size: clamp(18px, 2.4vmin, 26px);
+      line-height: 1.5;
+    }
+    h1 {
+      margin: 0 0 .58em;
+      font-size: 2.22em;
+      font-weight: 700;
+      line-height: 1.1;
+      letter-spacing: -.048em;
+    }
+    p { margin: 0 0 1em; }
+    footer {
+      margin-top: 3em;
+      font-size: max(.72em, 15px);
+      color: #555;
+    }
+    footer p { margin: .4em 0; }
     a {
-      position: relative;
-      text-decoration: none;
       color: var(--c1);
-      overflow: hidden;
-      transition: color 2s;
+      text-decoration: none;
+      padding-bottom: .07em;
+      background: linear-gradient(90deg, var(--c1), var(--c2)) left bottom / 0 2px no-repeat;
+      border-bottom: 1px solid #bbb;
+      transition: color 2s, background-size .4s;
     }
-    a::before {
-      content: "";
-      position: absolute;
-      height: 2px;
-      width: 100%;
-      bottom: 1px;
-      left: 0;
-      background: rgba(0, 0, 0, 0.3);
+    a:hover, a:focus-visible { background-size: 100% 2px; }
+    p > a { white-space: nowrap; }
+    .project {
+      display: block;
+      padding-left: 1.3em;
+      text-indent: -1.3em;
+      text-wrap: pretty;
     }
-    a::after {
-      content: "";
-      position: absolute;
-      height: 2px;
-      width: 0;
-      bottom: 1px;
-      left: 0;
-      background: linear-gradient(90deg, var(--c1) 0%, var(--c2) 100%);
-      overflow: hidden;
-      transition: width 0.4s ease, background-color 1s ease;
-    }
-    a:hover::after {
-      width: 100%;
-      transition: width 0.4s;
-    }
-    .nobreak {
-      display: inline-block;
-    }
-    .smaller {
-      font-size: 0.85em;
-    }
-
-    @media (min-height: 600px) and (min-width: 800px) and (orientation: landscape) {
-      h1 {
-        margin-top: clamp(0px, 10vw - 100px , 5vw);
-      }
-      p {
-        line-height: 1.33em;
-      }
+    .project span { display: inline-block; text-indent: 0; }
+    @media (max-width: 720px) {
+      main { width: 86vw; margin: 6vh auto; }
+      h1 { font-size: min(1.85em, 9.5vw); }
+      footer { margin-top: 2.5em; }
+      .project { margin-top: .35em; }
     }
     @media (prefers-reduced-motion: reduce) {
-      a {
-        color: rgb(52, 165, 137);
-      }
-      a::after {
-        background: #0e8668;
-        transition: none !important;
-      }
+      a { transition: none; }
     }
-
   </style>
   <script>
-    let root = document.documentElement;
-    let setColor = (prop) => {
-      let h = Math.random() * 360;
-      let s = Math.random() * 35 + 60;
-      let l = Math.random() * 25 + 15;
-      root.style.setProperty(prop, `hsl(${h}, ${s}%, ${l}%)`);
-    };
-    let setColors = () => {
-      ["--c1", "--c2"].forEach((c) => setColor(c));
-    };
-    setColors();
-    setInterval(setColors, 10000);
+    if (matchMedia("(prefers-reduced-motion: no-preference)").matches) {
+      const setColors = () => {
+        const color = lightness => `hsl(${Math.random() * 360} 75% ${lightness}%)`;
+        document.documentElement.style.setProperty("--c1", color(27));
+        document.documentElement.style.setProperty("--c2", color(48));
+      };
+      setColors();
+      setInterval(setColors, 10000);
+    }
   </script>
 </head>
 <body>
@@ -129,23 +83,25 @@
     <h1>Hi!</h1>
     <p>
       I'm Constantin, a researcher, software developer, and ux person from Munich, Germany.
-      At this time I am a postdoc at Technical University of Munich as part of <span class="nobreak"><a href="https://hex-lab.io/">HEX Lab</a>, working on medical visualization and reconstruction.</span>
+      At this time I am a postdoc at Technical University of Munich as part of <a href="https://hex-lab.io/">HEX Lab</a>, working on medical visualization and reconstruction.
     </p>
     <p>
       Feel free to reach out via
-      <span class="nobreak"><a href="mailto:constantin@kleinbeck.net">mail</a>.</span>
+      <a href="mailto:constantin@kleinbeck.net">mail</a>.
     </p>
     <p>
-      You might be interested in...<br>
-      <span class="nobreak">→ <a href="https://github.com/ninjamode/Unity-VR-Gaussian-Splatting">Gaussian Splatting for VR?</a></span><br>
-      <span class="nobreak">→ <a href="https://heavyhitters.kleinbeck.net/">A fun litte conversation game?</a> Check out Heavy Hitters!</span><br>
-      <span class="nobreak">→ <a href="https://volpath.kleinbeck.net">A volumetric path tracer?</a> Never have CTs looked this cool!</span><br>
+      You might be interested in...
+      <span class="project">→ <a href="https://github.com/ninjamode/Unity-VR-Gaussian-Splatting">Gaussian Splatting for VR?</a></span>
+      <span class="project">→ <a href="https://heavyhitters.kleinbeck.net/">A fun litte conversation game?</a> <span>Check out Heavy Hitters!</span></span>
+      <span class="project">→ <a href="https://volpath.kleinbeck.net">A volumetric path tracer?</a> <span>Never have CTs looked this cool!</span></span>
     </p>
-    <p class="smaller">
-      Find my publications on 
-      <span class="nobreak"><a href="https://scholar.google.com/citations?user=XnnWzYgAAAAJ&hl=en">Google Scholar</a></span>, and code on 
-      <span class="nobreak"><a href="https://github.com/ninjamode/">Github</a>.</span>
-    </p>
-
+    <footer>
+      <p>
+        Find my publications on
+        <a href="https://scholar.google.com/citations?user=XnnWzYgAAAAJ&hl=en">Google Scholar</a>, and code on
+        <a href="https://github.com/ninjamode/">Github</a>.
+      </p>
+    </footer>
   </main>
 </body>
+</html>
