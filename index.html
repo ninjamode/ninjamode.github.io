@@ -56,7 +56,7 @@
       text-decoration: none;
       color: var(--c1);
       overflow: hidden;
-      transition: color 1s;
+      transition: color 2s;
     }
     a::before {
       content: "";
@@ -120,7 +120,7 @@
       ["--c1", "--c2"].forEach((c) => setColor(c));
     };
     setColors();
-    setInterval(setColors, 6000);
+    setInterval(setColors, 10000);
   </script>
 </head>
 <body>
@@ -128,23 +128,24 @@
   <main>
     <h1>Hi!</h1>
     <p>
-      I'm Constantin, a software developer, ux person and technology enthusiast from Munich, Germany.
-      At this time I am pursuing a doctorate at Technical University of Munich as part of <span class="nobreak"><a href="https://hex-lab.io/">HEX Lab</a>.</span>
+      I'm Constantin, a researcher, software developer, and ux person from Munich, Germany.
+      At this time I am a postdoc at Technical University of Munich as part of <span class="nobreak"><a href="https://hex-lab.io/">HEX Lab</a>, working on medical visualization and reconstruction.</span>
     </p>
     <p>
       Feel free to reach out via
       <span class="nobreak"><a href="mailto:constantin@kleinbeck.net">mail</a>.</span>
     </p>
     <p>
+      You might be interested in...<br>
+      <span class="nobreak">→ <a href="https://github.com/ninjamode/Unity-VR-Gaussian-Splatting">Gaussian Splatting for VR?</a></span><br>
+      <span class="nobreak">→ <a href="https://heavyhitters.kleinbeck.net/">A fun litte conversation game?</a> Check out Heavy Hitters!</span><br>
+      <span class="nobreak">→ <a href="https://volpath.kleinbeck.net">A volumetric path tracer?</a> Never have CTs looked this cool!</span><br>
+    </p>
+    <p class="smaller">
       Find my publications on 
       <span class="nobreak"><a href="https://scholar.google.com/citations?user=XnnWzYgAAAAJ&hl=en">Google Scholar</a></span>, and code on 
       <span class="nobreak"><a href="https://github.com/ninjamode/">Github</a>.</span>
     </p>
-    <p class="smaller">
-      You might be interested in...<br>
-      <span class="nobreak">→ <a href="https://github.com/ninjamode/Unity-VR-Gaussian-Splatting">Gaussian Splatting for VR?</a></span><br>
-      <span class="nobreak">→ <a href="https://heavyhitters.kleinbeck.net/">A fun litte conversation game? Check out Heavy Hitters!</a></span><br>
-      <span class="nobreak">→ <a href="https://hex-lab.io/author/constantin-kleinbeck/">My research profile?</a></span><br>
-    </p>
+
   </main>
 </body>
